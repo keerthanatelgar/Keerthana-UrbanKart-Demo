@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrbanKart - Fashion for Everyone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main>
+  <div class="container">
+    <div class="slider" id="slider">
+      <div class="slides" id="slides">
+        <div class="slide s1"><div><span class="tag">NEW SEASON</span><h1>Winter Collection<br>Up to 50% Off</h1><p>Hoodies, jackets and cosy layers for the whole family.</p><a class="btn btn-primary" href="/products.html?sort=newest">Shop New Arrivals</a></div><div class="art"><img src="/img/p3-1.svg" alt="Hoodie"></div></div>
+        <div class="slide s2"><div><span class="tag">WOMEN'S EDIT</span><h1>Dresses &amp; Denim<br>You'll Love</h1><p>Fresh styles starting at just ₹449.</p><a class="btn btn-navy" href="/products.html?category=Women">Shop Women</a></div><div class="art"><img src="/img/p7-1.svg" alt="Dress"></div></div>
+        <div class="slide s3"><div><span class="tag">KIDS</span><h1>Playtime Ready<br>From ₹349</h1><p>Soft, durable and made to be messy.</p><a class="btn btn-navy" href="/products.html?category=Kids">Shop Kids</a></div><div class="art"><img src="/img/p13-1.svg" alt="Kids tee"></div></div>
+      </div>
+      <button class="slider-btn prev" id="prev" aria-label="Previous">‹</button>
+      <button class="slider-btn next" id="next" aria-label="Next">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+
+  <section class="section"><div class="container">
+    <div class="section-head"><h2>Shop by Category</h2></div>
+    <div class="tiles">
+      <a class="tile" href="/products.html?category=Men"><img src="/img/p1-2.svg" alt=""><span>Men</span></a>
+      <a class="tile" href="/products.html?category=Women"><img src="/img/p7-3.svg" alt=""><span>Women</span></a>
+      <a class="tile" href="/products.html?category=Kids"><img src="/img/p13-2.svg" alt=""><span>Kids</span></a>
+      <a class="tile" href="/products.html?category=Accessories"><img src="/img/p17-3.svg" alt=""><span>Accessories</span></a>
+    </div>
+  </div></section>
+
+  <section class="section bg-grey"><div class="container">
+    <div class="section-head"><h2>New Arrivals</h2><a href="/products.html?isNew=1">View all →</a></div>
+    <div class="grid" id="newGrid"><div class="spinner">Loading...</div></div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="deal">
+      <div>
+        <h2>⚡ Deals of the Day</h2>
+        <p>Extra savings on top styles. Hurry, these prices end at midnight!</p>
+        <a class="btn btn-primary" href="/products.html?sort=price_asc">Grab the Deals</a>
+      </div>
+      <div class="countdown" id="countdown">
+        <div><b id="cdH">00</b><small>Hours</small></div><div><b id="cdM">00</b><small>Mins</small></div><div><b id="cdS">00</b><small>Secs</small></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="section bg-grey"><div class="container">
+    <div class="section-head"><h2>Best Sellers</h2><a href="/products.html?best=1">View all →</a></div>
+    <div class="grid" id="bestGrid"><div class="spinner">Loading...</div></div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="features">
+      <div class="feature"><span class="e">🚚</span><div><b>Free Delivery</b><small>On orders over ₹999</small></div></div>
+      <div class="feature"><span class="e">↩️</span><div><b>Easy Returns</b><small>7-day return policy</small></div></div>
+      <div class="feature"><span class="e">🔒</span><div><b>Secure Payments</b><small>UPI, Cards &amp; COD</small></div></div>
+      <div class="feature"><span class="e">💬</span><div><b>24/7 Support</b><small>We're here to help</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="container">
+    <div class="section-head"><h2>Top Brands</h2></div>
+    <div class="brands"><span>NOVA</span><span>DENIMO</span><span>TRENDLY</span><span>KIDZO</span><span>URBANKART ORIGINALS</span></div>
+  </div></section>
+
+  <section class="section bg-grey"><div class="container news">
+    <h2>Join the UrbanKart Club</h2>
+    <p>Get 10% off your first order and be first to hear about new drops.</p>
+    <form id="newsForm"><input class="input" type="email" id="newsEmail" placeholder="Enter your email" required><button class="btn btn-primary" type="submit">Subscribe</button></form>
+  </div></section>
+</main>
+<script src="/js/app.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

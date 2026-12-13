@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - UrbanKart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="auth">
+  <div class="auth-box">
+    <div class="auth-tabs"><button id="tLogin" class="on">Login</button><button id="tReg">Register</button></div>
+    <h2 id="h">Welcome back</h2>
+    <p class="sub" id="sub">Log in to see your orders and wishlist.</p>
+    <form id="form" novalidate>
+      <div class="field hidden" id="fName"><label>Full name</label><input class="input" id="name" autocomplete="name"></div>
+      <div class="field"><label>Email</label><input class="input" id="email" type="email" autocomplete="email"></div>
+      <div class="field hidden" id="fPhone"><label>Phone (optional, 10 digits)</label><input class="input" id="phone" maxlength="10"></div>
+      <div class="field"><label>Password</label><input class="input" id="pass" type="password" autocomplete="current-password"></div>
+      <p class="msg err hidden" id="err"></p>
+      <button class="btn btn-primary btn-block" id="go" type="submit">Login</button>
+    </form>
+    <div class="demo" id="demo">Demo account: <b>demo@urbankart.com</b> / <b>demo1234</b></div>
+  </div>
+</main>
+<script src="/js/app.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let mode = 'login';
+  const next = UK.qs('next');
+  if (UK.getToken()) location.href = next || '/account.html';
+
+  function setMode(m) {
+    mode = m;
+    $('tLogin').classList.toggle('on', m === 'login'); $('tReg').classList.toggle('on', m === 'register');
+    ['fName', 'fPhone'].forEach((id) => $(id).classList.toggle('hidden', m === 'login'));
+    $('h').textContent = m === 'login' ? 'Welcome back' : 'Create your account';
+    $('sub').textContent = m === 'login' ? 'Log in to see your orders and wishlist.' : 'Join UrbanKart for faster checkout and exclusive offers.';
+    $('go').textContent = m === 'login' ? 'Login' : 'Create account';
+    $('demo').classList.toggle('hidden', m !== 'login');
+    $('err').classList.add('hidden');
+  }
+  $('tLogin').onclick = () => setMode('login'); $('tReg').onclick = () => setMode('register');
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('email').value.trim(), password = $('pass').value;
+    const fail = (m) => { $('err').textContent = m; $('err').classList.remove('hidden'); };
+    // client-side validation (server validates again)
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email.');
+    if (!password) return fail('Please enter your password.');
+    if (mode === 'register') {
+      if ($('name').value.trim().length < 2) return fail('Please enter your name.');
+      if (password.length < 6) return fail('Password must be at least 6 characters.');
+    }
+    $('go').disabled = true;
+    try {
+      const body = mode === 'login' ? { email, password } : { name: $('name').value, email, phone: $('phone').value.trim(), password };
+      const r = await UK.api('/auth/' + mode, { method: 'POST', body });
+      UK.setAuth(r.token, r.user);
+      location.href = next || '/account.html';
+    } catch (err) { fail(err.message); $('go').disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
